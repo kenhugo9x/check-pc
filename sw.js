@@ -1,4 +1,4 @@
-const CACHE_NAME = "check-may-cu-shell-v2";
+const CACHE_NAME = "check-may-cu-shell-v1";
 const APP_SHELL = [
   "./",
   "./index.html",
