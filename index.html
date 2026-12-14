@@ -22,8 +22,8 @@ button,input{font:inherit}button{cursor:pointer}.wrap{width:min(100%,850px);marg
 .check{display:flex;align-items:flex-start;gap:11px;padding:10px 2px;border-bottom:1px solid #253344}.check:last-child{border-bottom:0}.check input{appearance:none;flex:0 0 21px;width:21px;height:21px;margin:1px 0 0;border:1.5px solid #71869d;border-radius:6px;background:#101a27;position:relative}.check input:checked{background:var(--accent);border-color:var(--accent)}.check input:checked:after{content:"✓";position:absolute;color:#08251e;font-weight:950;left:4px;top:-1px}.check strong{display:block;font-size:14px}.check small{display:block;color:var(--muted);font-size:12px;margin-top:2px}.check input:checked+span{opacity:.66}.note{border-left:3px solid var(--yellow);background:#302a1c;padding:10px 12px;border-radius:8px;color:#f5dfae;font-size:12px;margin:12px 0}.danger-note{border-left-color:var(--red);background:#351f27;color:#ffc2c5}
 svg.diagram{display:block;width:100%;height:auto;max-height:220px;background:#0d1723;border:1px solid var(--line);border-radius:12px;margin:12px 0;padding:8px}
 .cmd{border:1px solid var(--line);background:#101a27;border-radius:12px;padding:12px;margin:10px 0}.cmd-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.cmd h3{font-size:14px;margin:0}.cmd p{font-size:12px;color:var(--muted);margin:5px 0 8px}.code{font:12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;color:#bcebdc;overflow-wrap:anywhere;background:#09121c;padding:9px;border-radius:8px;user-select:text}.copy{background:#21483f;color:#cffff0;border:1px solid #367a68;border-radius:9px;padding:7px 12px;font-size:12px;font-weight:800;white-space:nowrap}.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#d8fff1;color:#08251e;border-radius:30px;padding:9px 16px;font-weight:800;box-shadow:0 8px 30px #0008;transition:.2s;z-index:10}.toast.show{opacity:1;transform:translate(-50%,0)}
-table{width:100%;border-collapse:collapse;font-size:12px;margin:10px 0}th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}th{background:#203044;color:#dceaff}td{color:#d2dce8}.scroll{overflow-x:auto}.redflags{border:1px solid #a9434d;background:linear-gradient(145deg,#3a1e27,#211820);border-radius:16px;padding:15px;margin-top:22px}.redflags h2{color:#ff9299;margin:0 0 8px;font-size:19px}.redflags ol{padding-left:20px;margin:0}.redflags li{padding:5px 0;font-size:13px}.footer{color:var(--muted);font-size:11px;text-align:center;margin:18px 0 0}
-@media(min-width:620px){.tabs{grid-template-columns:repeat(5,minmax(0,1fr))}.tab{font-size:12px}.wrap{padding:24px}.progress-card{padding:17px}}
+table{width:100%;border-collapse:collapse;font-size:12px;margin:10px 0}kbd{display:inline-block;padding:2px 6px;margin:1px;border:1px solid #52677d;border-bottom-width:2px;border-radius:5px;background:#101a27;color:#d8fff1;font:700 11px ui-monospace,monospace;white-space:nowrap}th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}th{background:#203044;color:#dceaff}td{color:#d2dce8}.scroll{overflow-x:auto}.redflags{border:1px solid #a9434d;background:linear-gradient(145deg,#3a1e27,#211820);border-radius:16px;padding:15px;margin-top:22px}.redflags h2{color:#ff9299;margin:0 0 8px;font-size:19px}.redflags ol{padding-left:20px;margin:0}.redflags li{padding:5px 0;font-size:13px}.footer{color:var(--muted);font-size:11px;text-align:center;margin:18px 0 0}
+@media(min-width:620px){.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.tab{font-size:12px}.wrap{padding:24px}.progress-card{padding:17px}}
 </style>
 <link rel="apple-touch-icon" href="./icon.svg">
 </head>
@@ -58,6 +58,7 @@ table{width:100%;border-collapse:collapse;font-size:12px;margin:10px 0}th,td{bor
  <button class="tab" data-tab="s3">03 · Phần cứng<span>CPU, RAM, SSD, pin</span></button>
  <button class="tab" data-tab="s4">04 · CMD nhanh<span>Lệnh copy 1 chạm</span></button>
  <button class="tab" data-tab="s5">05 · Stress & khóa<span>Nhiệt, bảo mật</span></button>
+ <button class="tab" data-tab="s6">06 · Phím tắt hãng<span>BIOS, Boot, Diagnostics</span></button>
 </nav>
 
 <main>
@@ -176,6 +177,46 @@ table{width:100%;border-collapse:collapse;font-size:12px;margin:10px 0}th,td{bor
 <label class="check"><input type="checkbox" data-id="lock5"><span><strong>Kiểm tra giấy tờ, serial và quyền sở hữu</strong><small>Không mua máy có dấu hiệu thất lạc, tranh chấp, serial bị sửa hoặc người bán không chứng minh được nguồn gốc.</small></span></label>
 </div></details>
 <div class="note danger-note"><b>Nguyên tắc an toàn:</b> Không tìm cách vượt MDM, Activation Lock, BitLocker hoặc mật khẩu BIOS. Yêu cầu chủ sở hữu hợp pháp gỡ khóa trước khi giao dịch.</div>
+</section>
+
+<section class="section" id="s6">
+<h2 class="section-title">Phím tắt nhanh theo hãng</h2>
+<p class="section-desc">Dùng khi kiểm tra máy tại cửa hàng: vào BIOS xem cấu hình/serial, mở Boot Menu để thử USB cứu hộ và chạy chẩn đoán phần cứng.</p>
+<div class="note"><b>Cách bấm:</b> Tắt máy hoàn toàn → nhấn nút nguồn → bấm liên tục phím tương ứng ngay khi logo hãng xuất hiện. Không đợi đến khi Windows chạy. Một số máy cần giữ <b>Fn</b> hoặc bật/tắt Fn Lock. Phím có thể khác theo model và đời máy; ưu tiên thông báo trên màn hình khởi động hoặc tài liệu đúng model.</div>
+<div class="scroll"><table>
+<thead><tr><th>Hãng / dòng máy</th><th>BIOS / UEFI</th><th>Boot Menu</th><th>Chẩn đoán / ghi chú</th></tr></thead>
+<tbody>
+<tr><td><b>Dell / Alienware</b></td><td><kbd>F2</kbd></td><td><kbd>F12</kbd></td><td>F12 → Diagnostics để chạy ePSA/SupportAssist Diagnostics; có model cần Fn+F2.</td></tr>
+<tr><td><b>HP</b></td><td><kbd>Esc</kbd> rồi <kbd>F10</kbd></td><td><kbd>Esc</kbd> rồi <kbd>F9</kbd></td><td>Esc mở Startup Menu; một số máy có F2 để vào Hardware Diagnostics.</td></tr>
+<tr><td><b>Lenovo ThinkPad</b></td><td><kbd>F1</kbd> (một số đời: Enter rồi F1)</td><td><kbd>F12</kbd></td><td>Thử Lenovo Diagnostics từ menu khởi động hoặc công cụ hỗ trợ theo model.</td></tr>
+<tr><td><b>Lenovo IdeaPad / Yoga</b></td><td><kbd>F2</kbd> hoặc <kbd>Fn+F2</kbd></td><td><kbd>F12</kbd> hoặc <kbd>Fn+F12</kbd></td><td>Nút <b>Novo</b> (lỗ nhỏ/nút cạnh thân máy) có thể mở Novo Menu gồm BIOS và Boot Menu.</td></tr>
+<tr><td><b>ASUS laptop</b></td><td><kbd>F2</kbd></td><td><kbd>Esc</kbd></td><td>Một số model cần giữ F2 khi nhấn nguồn; máy bàn ASUS thường Del/F2 và Boot Menu F8.</td></tr>
+<tr><td><b>Acer</b></td><td><kbd>F2</kbd></td><td><kbd>F12</kbd></td><td>F12 Boot Menu có thể phải bật trong BIOS → Main → F12 Boot Menu.</td></tr>
+<tr><td><b>MSI laptop</b></td><td><kbd>Del</kbd></td><td><kbd>F11</kbd></td><td>Nhấn liên tục ngay sau khi bật nguồn. Máy bàn MSI cũng thường Del/F11.</td></tr>
+<tr><td><b>HUAWEI MateBook</b></td><td><kbd>F2</kbd></td><td><kbd>F12</kbd></td><td>Một số máy 2-trong-1 dùng tổ hợp nút nguồn + tăng âm lượng để vào firmware.</td></tr>
+<tr><td><b>Samsung Galaxy Book</b></td><td><kbd>F2</kbd></td><td><kbd>F10</kbd></td><td>Tắt máy hoàn toàn rồi bật lại; một số model có thể khác.</td></tr>
+<tr><td><b>Toshiba / Dynabook</b></td><td><kbd>F2</kbd> (một số đời Esc/F1)</td><td><kbd>F12</kbd></td><td>Phụ thuộc đời máy; đọc gợi ý phím ở màn hình logo.</td></tr>
+<tr><td><b>Microsoft Surface</b></td><td>Giữ <kbd>Volume Up</kbd> rồi nhấn nguồn</td><td>Giữ <kbd>Volume Down</kbd> rồi nhấn nguồn (tùy dòng)</td><td>Vào UEFI bằng phím âm lượng, không dùng F2/F12 như laptop thông thường.</td></tr>
+</tbody></table></div>
+
+<details class="group" open><summary>Máy bàn tự ráp: phím theo hãng mainboard</summary><div class="group-body">
+<div class="scroll"><table><thead><tr><th>Mainboard</th><th>BIOS / UEFI</th><th>Boot Menu</th></tr></thead><tbody>
+<tr><td>ASUS</td><td><kbd>Del</kbd> hoặc <kbd>F2</kbd></td><td><kbd>F8</kbd></td></tr>
+<tr><td>MSI</td><td><kbd>Del</kbd></td><td><kbd>F11</kbd></td></tr>
+<tr><td>GIGABYTE</td><td><kbd>Del</kbd></td><td><kbd>F12</kbd></td></tr>
+<tr><td>ASRock</td><td><kbd>F2</kbd> hoặc <kbd>Del</kbd></td><td><kbd>F11</kbd></td></tr>
+</tbody></table></div>
+</div></details>
+
+<details class="group"><summary>Phím nhanh trong Windows khi không vào được BIOS</summary><div class="group-body">
+<label class="check"><input type="checkbox" data-id="hotkey1"><span><strong>Shift + Restart</strong><small>Giữ Shift khi chọn Restart → Troubleshoot → Advanced options → UEFI Firmware Settings (nếu máy hỗ trợ UEFI).</small></span></label>
+<label class="check"><input type="checkbox" data-id="hotkey2"><span><strong>Win + R → msinfo32</strong><small>Mở System Information để xem System Model, BIOS Version/Date và BIOS Mode.</small></span></label>
+<label class="check"><input type="checkbox" data-id="hotkey3"><span><strong>Win + R → devmgmt.msc</strong><small>Mở Device Manager để kiểm tra driver, thiết bị lỗi và dấu chấm than vàng.</small></span></label>
+<label class="check"><input type="checkbox" data-id="hotkey4"><span><strong>Win + X → Device Manager / Disk Management</strong><small>Mở nhanh quản lý thiết bị hoặc quản lý phân vùng ổ đĩa.</small></span></label>
+<label class="check"><input type="checkbox" data-id="hotkey5"><span><strong>Ctrl + Shift + Esc</strong><small>Mở Task Manager → Performance để xem CPU, RAM, Disk, GPU và mức sử dụng.</small></span></label>
+</div></details>
+
+<div class="note danger-note"><b>Đừng thay đổi tùy tiện trong BIOS:</b> Chỉ xem thông tin và kiểm tra khóa. Không đổi Secure Boot, TPM, SATA Mode, Boot Mode hoặc xóa TPM khi chưa hiểu rõ; thay đổi firmware có thể khiến Windows không khởi động hoặc yêu cầu BitLocker Recovery Key.</div>
 </section>
 </main>
 
