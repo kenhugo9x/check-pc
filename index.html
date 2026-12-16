@@ -1,310 +1,137 @@
 <!doctype html>
 <html lang="vi">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0f172a">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Check máy cũ">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Cpath d='M10 17h44v29H10z' fill='none' stroke='%2355c7a5' stroke-width='4'/%3E%3Cpath d='M5 52h54' stroke='%2355c7a5' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M20 26h24M20 34h17' stroke='%23edf3fa' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="manifest" href="./manifest.webmanifest">
-<meta name="description" content="Cẩm nang checklist kiểm tra laptop và PC cũ từ A-Z, lưu tiến độ offline.">
-<title>Cẩm nang kiểm tra máy tính cũ A–Z</title>
-<style>
-:root{color-scheme:dark;--bg:#0b111a;--panel:#141e2b;--panel2:#1a2736;--line:#2a3a4d;--text:#edf3fa;--muted:#9fb0c3;--accent:#55c7a5;--blue:#72a9ff;--red:#ff626c;--yellow:#f5c76b;--radius:16px}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:linear-gradient(180deg,#101a28 0,#0b111a 360px);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:34px}
-button,input{font:inherit}button{cursor:pointer}.wrap{width:min(100%,850px);margin:auto;padding:16px 14px 30px}.top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.eyebrow{color:var(--accent);font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.top h1{font-size:clamp(23px,6vw,32px);line-height:1.13;margin:5px 0 7px}.sub{color:var(--muted);font-size:13px;margin:0}.reset{border:1px solid #70434a;background:#321e26;color:#ffb0b5;border-radius:12px;padding:9px 11px;font-weight:700;white-space:nowrap}
-.progress-card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin-top:15px;box-shadow:0 8px 24px #0002}.progress-head{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:750}.percent{color:var(--accent);font-size:21px;font-weight:850;font-variant-numeric:tabular-nums}.track{height:9px;border-radius:99px;background:#29394b;overflow:hidden;margin:9px 0 5px}.fill{height:100%;width:0;background:linear-gradient(90deg,#39b995,#83dfb9);border-radius:99px;transition:width .2s}.small{font-size:12px;color:var(--muted)}
-.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}.tab{border:1px solid var(--line);background:#121d2a;color:var(--muted);border-radius:12px;padding:11px 8px;text-align:left;font-size:13px;font-weight:750;min-height:54px}.tab.active{border-color:var(--accent);background:#17352f;color:#d8fff1}.tab span{display:block;font-size:10px;font-weight:600;opacity:.75;margin-top:2px}
-.section{display:none}.section.active{display:block}.section-title{font-size:20px;margin:20px 0 5px}.section-desc{color:var(--muted);font-size:13px;margin:0 0 12px}
-.group{border:1px solid var(--line);border-radius:14px;background:var(--panel);margin:10px 0;overflow:hidden}.group summary{list-style:none;cursor:pointer;padding:13px 14px;font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:10px}.group summary::-webkit-details-marker{display:none}.group summary:after{content:"＋";color:var(--accent);font-size:18px}.group[open] summary:after{content:"−"}.group-body{padding:0 13px 13px;border-top:1px solid var(--line)}
-.check{display:flex;align-items:flex-start;gap:11px;padding:10px 2px;border-bottom:1px solid #253344}.check:last-child{border-bottom:0}.check input{appearance:none;flex:0 0 21px;width:21px;height:21px;margin:1px 0 0;border:1.5px solid #71869d;border-radius:6px;background:#101a27;position:relative}.check input:checked{background:var(--accent);border-color:var(--accent)}.check input:checked:after{content:"✓";position:absolute;color:#08251e;font-weight:950;left:4px;top:-1px}.check strong{display:block;font-size:14px}.check small{display:block;color:var(--muted);font-size:12px;margin-top:2px}.check input:checked+span{opacity:.66}.note{border-left:3px solid var(--yellow);background:#302a1c;padding:10px 12px;border-radius:8px;color:#f5dfae;font-size:12px;margin:12px 0}.danger-note{border-left-color:var(--red);background:#351f27;color:#ffc2c5}
-svg.diagram{display:block;width:100%;height:auto;max-height:220px;background:#0d1723;border:1px solid var(--line);border-radius:12px;margin:12px 0;padding:8px}
-.cmd{border:1px solid var(--line);background:#101a27;border-radius:12px;padding:12px;margin:10px 0}.cmd-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.cmd h3{font-size:14px;margin:0}.cmd p{font-size:12px;color:var(--muted);margin:5px 0 8px}.code{font:12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;color:#bcebdc;overflow-wrap:anywhere;background:#09121c;padding:9px;border-radius:8px;user-select:text}.copy{background:#21483f;color:#cffff0;border:1px solid #367a68;border-radius:9px;padding:7px 12px;font-size:12px;font-weight:800;white-space:nowrap}.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#d8fff1;color:#08251e;border-radius:30px;padding:9px 16px;font-weight:800;box-shadow:0 8px 30px #0008;transition:.2s;z-index:10}.toast.show{opacity:1;transform:translate(-50%,0)}
-table{width:100%;border-collapse:collapse;font-size:12px;margin:10px 0}kbd{display:inline-block;padding:2px 6px;margin:1px;border:1px solid #52677d;border-bottom-width:2px;border-radius:5px;background:#101a27;color:#d8fff1;font:700 11px ui-monospace,monospace;white-space:nowrap}th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}th{background:#203044;color:#dceaff}td{color:#d2dce8}.scroll{overflow-x:auto}.redflags{border:1px solid #a9434d;background:linear-gradient(145deg,#3a1e27,#211820);border-radius:16px;padding:15px;margin-top:22px}.redflags h2{color:#ff9299;margin:0 0 8px;font-size:19px}.redflags ol{padding-left:20px;margin:0}.redflags li{padding:5px 0;font-size:13px}.footer{color:var(--muted);font-size:11px;text-align:center;margin:18px 0 0}
-@media(min-width:620px){.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.tab{font-size:12px}.wrap{padding:24px}.progress-card{padding:17px}}
-
-/* Brand splash screen */
-#brandSplash{position:fixed;inset:0;z-index:9999;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;opacity:1;visibility:visible;transition:opacity .5s ease,visibility .5s ease}
-#brandSplash.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
-#brandSplash img{display:block;width:min(80%,560px);max-width:80%;max-height:70vh;object-fit:contain;opacity:0;transform:scale(.94);animation:splashLogoIn .75s cubic-bezier(.2,.75,.25,1) .08s forwards}
-#brandSplash .splash-loading{width:min(46%,220px);margin-top:26px;display:flex;flex-direction:column;align-items:center;gap:10px}
-#brandSplash .splash-track{width:100%;height:3px;border-radius:9px;background:#3a321c;overflow:hidden}
-#brandSplash .splash-bar{height:100%;width:35%;background:#D4AF37;box-shadow:0 0 10px #D4AF3788;border-radius:9px;animation:splashProgress 1.6s ease-in-out infinite}
-#brandSplash .splash-caption{font:600 10px/1.3 system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#D4AF37}
-@keyframes splashLogoIn{to{opacity:1;transform:scale(1)}}
-@keyframes splashProgress{0%{transform:translateX(-110%)}100%{transform:translateX(310%)}}
-@media(prefers-reduced-motion:reduce){#brandSplash img{animation:none;opacity:1;transform:none}#brandSplash .splash-bar{animation:none;width:100%}#brandSplash{transition:none}}
-
-</style>
-<link rel="apple-touch-icon" href="./splash.png">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="light">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="iCheck Pro">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="application-name" content="iCheck Pro">
+  <meta name="description" content="Trợ lý checklist kiểm tra iPhone cũ trước khi mua.">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="./splash.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon-192.png">
+  <link rel="apple-touch-startup-image" href="./splash.png"
+        media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2)">
+  <link rel="apple-touch-startup-image" href="./splash.png"
+        media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2)">
+  <link rel="apple-touch-startup-image" href="./splash.png"
+        media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3)">
+  <link rel="apple-touch-startup-image" href="./splash.png"
+        media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3)">
+  <link rel="apple-touch-startup-image" href="./splash.png"
+        media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3)">
+  <link rel="apple-touch-startup-image" href="./splash.png"
+        media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3)">
+  <link rel="apple-touch-startup-image" href="./splash.png"
+        media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3)">
+  <link rel="apple-touch-startup-image" href="./splash.png"
+        media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3)">
+  <link rel="apple-touch-startup-image" href="./splash.png"
+        media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2)">
+  <link rel="apple-touch-startup-image" href="./splash.png"
+        media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2)">
+  <link rel="apple-touch-startup-image" href="./splash.png"
+        media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2)">
+  <link rel="apple-touch-startup-image" href="./splash.png"
+        media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2)">
+  <link rel="stylesheet" href="./style.css">
+  <title>iCheck Pro – Check iPhone Cũ</title>
 </head>
 <body>
-
-<div id="brandSplash" role="status" aria-label="Đang tải ứng dụng">
-  <img src="./splash.png" alt="Logo Mùa - Vững Đạo Tâm - Bội Thu Vượng">
-  <div class="splash-loading" aria-hidden="true">
-    <div class="splash-track"><div class="splash-bar"></div></div>
-    <div class="splash-caption">Đang tải ứng dụng</div>
+  <div id="splash-screen" aria-label="Đang mở iCheck Pro">
+    <img src="./splash.png" alt="iCheck Pro">
   </div>
-</div>
 
-<div class="wrap">
-<header class="top">
- <div><div class="eyebrow">Field guide · Laptop / PC</div><h1>Cẩm nang kiểm tra máy tính cũ A–Z</h1><p class="sub">Checklist thực chiến tại cửa hàng · ưu tiên kiểm tra bằng chứng trước khi xuống tiền.</p></div>
- <div style="display:flex;flex-direction:column;gap:7px;align-items:stretch">
- <button class="reset" id="installBtn" type="button" style="border-color:#356c83;background:#172c3b;color:#bcecff;font-size:12px;padding:8px 9px" hidden>＋ Cài đặt ứng dụng</button>
- <button class="reset" id="resetBtn" type="button">↻ Reset</button>
- <button class="reset" id="installGuideBtn" type="button" style="border-color:#356c83;background:#172c3b;color:#bcecff;font-size:11px;padding:8px 9px">📲 Cách tạo lối tắt</button>
-</div>
-</header>
-<div class="panel" id="installGuide" hidden style="margin-top:12px">
- <b style="color:var(--blue)">📲 Cách tạo lối tắt trên Chrome</b>
- <p class="small" style="margin:7px 0">• <b>Android:</b> mở website HTTPS đã triển khai bằng Chrome → nhấn nút <b>Cài đặt ứng dụng</b> nếu xuất hiện, hoặc ⋮ → <b>Cài đặt ứng dụng</b>/<b>Thêm vào màn hình chính</b>.</p>
- <p class="small" style="margin:7px 0">• <b>Máy tính:</b> mở website HTTPS bằng Chrome → nhấn biểu tượng cài đặt ở thanh địa chỉ hoặc nút <b>Cài đặt ứng dụng</b>.</p>
- <p class="small" style="margin:7px 0">• Muốn cài như ứng dụng thật: tải và giải nén đủ 4 file trong gói này, đưa cả thư mục lên GitHub Pages (HTTPS), mở đường dẫn https://.../index.html bằng Chrome. Khi đủ điều kiện, nút “Cài đặt ứng dụng” hoặc menu ⋮ → “Cài đặt ứng dụng” sẽ xuất hiện.</p>
- <button type="button" class="copy" id="closeGuide">Đã hiểu</button>
-</div>
-<div class="note" id="pwaNotice" style="margin-top:14px">
- <b>Chế độ mở file:</b> Checklist vẫn hoạt động và tự lưu. Muốn cài thành PWA có biểu tượng, cửa sổ độc lập và offline chuẩn, hãy triển khai đủ bộ file lên HTTPS (hướng dẫn trong nút “Cách tạo lối tắt”).
-</div>
-<div class="progress-card">
- <div class="progress-head"><span>Tiến độ kiểm tra</span><span class="percent" id="percent">0%</span></div>
- <div class="track"><div class="fill" id="progress"></div></div>
- <div class="small" id="count">0 / 0 mục đã hoàn thành · Tự lưu trên thiết bị này</div>
-</div>
-<nav class="tabs" aria-label="Các mục kiểm tra">
- <button class="tab active" data-tab="s1">01 · Ngoại hình<span>Vỏ, màn hình, cổng</span></button>
- <button class="tab" data-tab="s2">02 · Thiết bị<span>Phím, loa, camera</span></button>
- <button class="tab" data-tab="s3">03 · Phần cứng<span>CPU, RAM, SSD, pin</span></button>
- <button class="tab" data-tab="s4">04 · CMD nhanh<span>Lệnh copy 1 chạm</span></button>
- <button class="tab" data-tab="s5">05 · Stress & khóa<span>Nhiệt, bảo mật</span></button>
- <button class="tab" data-tab="s6">06 · Phím tắt hãng<span>BIOS, Boot, Diagnostics</span></button>
-</nav>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">iC</div>
+      <div><strong>iCheck Pro</strong><small>CHECK IPHONE CŨ</small></div>
+    </div>
+    <button id="reset-btn" class="text-button" type="button">↻ Máy mới</button>
+  </header>
 
-<main>
-<section class="section active" id="s1">
-<h2 class="section-title">Ngoại hình & màn hình</h2><p class="section-desc">Quan sát dưới ánh sáng tốt; mở máy, đóng máy và thử từng cổng.</p>
-<details class="group" open><summary>Vỏ máy, ốc vít & bản lề</summary><div class="group-body">
-<label class="check"><input type="checkbox" data-id="case1"><span><strong>Kiểm tra vỏ, khung và góc máy</strong><small>Tìm nứt, móp, cong đáy, khe hở bất thường, dấu va đập mạnh.</small></span></label>
-<label class="check"><input type="checkbox" data-id="case2"><span><strong>Kiểm tra ốc đáy và tem niêm phong</strong><small>Ốc thiếu/toét, trầy đầu ốc, tem rách có thể cho thấy máy từng tháo sửa.</small></span></label>
-<label class="check"><input type="checkbox" data-id="case3"><span><strong>Thử bản lề và khung màn hình</strong><small>Mở/đóng nhiều góc; không kêu rắc, lỏng, bật nắp đáy hoặc nứt viền.</small></span></label>
-<label class="check"><input type="checkbox" data-id="case4"><span><strong>Kiểm tra tem serial và đối chiếu BIOS</strong><small>Serial trên thân máy, BIOS và hóa đơn/bảo hành phải hợp lý, không bị cạo sửa.</small></span></label>
-<label class="check"><input type="checkbox" data-id="case5"><span><strong>Thử toàn bộ cổng kết nối</strong><small>USB-A/C, HDMI, LAN, jack tai nghe, khe thẻ, sạc; cắm thiết bị thật nếu có.</small></span></label>
-</div></details>
-<details class="group" open><summary>Màn hình: điểm chết, ám màu, hở sáng</summary><div class="group-body">
-<svg class="diagram" viewBox="0 0 520 190" role="img" aria-label="Minh họa laptop và vùng cần kiểm tra màn hình">
-<rect x="115" y="15" width="290" height="145" rx="10" fill="#26394e" stroke="#8ca6c1" stroke-width="3"/><rect x="127" y="27" width="266" height="121" rx="3" fill="#0a111b"/><circle cx="260" cy="21" r="2" fill="#9db5ce"/><path d="M75 164 Q260 178 445 164 L423 174 Q260 186 97 174Z" fill="#627b95"/><g fill="#f4c86c" font-size="11" font-family="sans-serif"><text x="18" y="48">1 · Điểm chết</text><text x="18" y="68">2 · Sọc / nhấp nháy</text><text x="18" y="88">3 · Hở sáng</text><text x="415" y="48">4 · Ám màu</text><text x="415" y="68">5 · Lưu ảnh</text></g><g stroke="#f4c86c" stroke-width="1.5" fill="none"><path d="M100 52 L145 52"/><path d="M105 72 L145 72"/><path d="M95 92 L130 140"/><path d="M415 52 L390 52"/><path d="M415 72 L385 72"/></g></svg>
-<label class="check"><input type="checkbox" data-id="screen1"><span><strong>Test nền đơn sắc trắng, đen, đỏ, xanh lá, xanh dương</strong><small>Dùng ảnh test offline hoặc trang test màn hình; soi điểm chết, bụi lọt trong panel.</small></span></label>
-<label class="check"><input type="checkbox" data-id="screen2"><span><strong>Kiểm tra hở sáng và độ đồng đều</strong><small>Nền đen, tăng sáng vừa phải; phân biệt IPS glow tự nhiên với vùng sáng loang bất thường.</small></span></label>
-<label class="check"><input type="checkbox" data-id="screen3"><span><strong>Kiểm tra sọc, nhấp nháy, ám màu và lưu ảnh</strong><small>Thử nhiều mức sáng, góc nhìn; quan sát khi gập/mở nhẹ màn hình.</small></span></label>
-<label class="check"><input type="checkbox" data-id="screen4"><span><strong>Đối chiếu độ phân giải và tần số quét</strong><small>Settings → System → Display → Advanced display; kiểm tra đúng cấu hình quảng cáo.</small></span></label>
-</div></details>
-</section>
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">TRỢ LÝ KIỂM ĐỊNH</span>
+      <h1>Kiểm tra iPhone<br><span>trước khi xuống tiền.</span></h1>
+      <p>Làm lần lượt từng bước. Tiến độ được lưu tự động trên thiết bị này.</p>
+      <div class="progress-card">
+        <div class="progress-line"><span>Tiến độ kiểm tra</span><strong id="progress-label">0%</strong></div>
+        <div class="progress-track"><div id="progress-fill"></div></div>
+        <div class="progress-foot"><span id="progress-count">0/0 mục đã kiểm tra</span><span>Đạt + Lỗi đều tính là đã kiểm tra</span></div>
+      </div>
+    </section>
 
-<section class="section" id="s2">
-<h2 class="section-title">Phím, chuột, loa & camera</h2><p class="section-desc">Mở Notepad để gõ thử; kiểm tra cả phím chức năng và thiết bị không dây nếu có.</p>
-<details class="group" open><summary>Bàn phím & touchpad</summary><div class="group-body">
-<label class="check"><input type="checkbox" data-id="input1"><span><strong>Test đủ từng phím, phím số và phím chức năng</strong><small>Kiểm tra kẹt, liệt, double-key, đèn nền, Fn, Caps/Num Lock.</small></span></label>
-<label class="check"><input type="checkbox" data-id="input2"><span><strong>Test touchpad đa điểm</strong><small>Di chuyển, click trái/phải, cuộn hai ngón, zoom; thử nút chuột vật lý nếu có.</small></span></label>
-<label class="check"><input type="checkbox" data-id="input3"><span><strong>Test chuột và Bluetooth / Wi-Fi</strong><small>Cắm chuột USB, ghép thiết bị Bluetooth; kiểm tra Wi-Fi bắt mạng và giữ kết nối.</small></span></label>
-</div></details>
-<details class="group" open><summary>Loa, micro & webcam</summary><div class="group-body">
-<label class="check"><input type="checkbox" data-id="av1"><span><strong>Nghe loa trái/phải ở nhiều mức âm lượng</strong><small>Không rè, mất tiếng một bên, rung vỏ hoặc méo tiếng khi tăng âm lượng.</small></span></label>
-<label class="check"><input type="checkbox" data-id="av2"><span><strong>Thu âm bằng micro</strong><small>Ghi âm và phát lại; kiểm tra tiếng nhỏ bất thường, nhiễu hoặc mất một kênh.</small></span></label>
-<label class="check"><input type="checkbox" data-id="av3"><span><strong>Mở Camera kiểm tra webcam</strong><small>Hình rõ, không sọc/đen; thử nắp che camera và đèn báo nếu có.</small></span></label>
-<label class="check"><input type="checkbox" data-id="av4"><span><strong>Thử jack tai nghe và âm thanh HDMI/Bluetooth</strong><small>Âm thanh chuyển đúng thiết bị, không chập chờn khi lay nhẹ đầu cắm.</small></span></label>
-</div></details>
-</section>
+    <section class="install-card" id="install-card" hidden>
+      <div class="install-icon">↓</div>
+      <div class="install-copy">
+        <strong id="install-title">Cài đặt iCheck Pro</strong>
+        <p id="install-description">Đưa ứng dụng ra màn hình chính để mở nhanh.</p>
+      </div>
+      <button id="install-btn" class="primary small" type="button">Cài đặt</button>
+      <div id="ios-help" class="ios-help" hidden>
+        <strong>Cài trên iPhone / iPad</strong>
+        <p>1. Mở trang này bằng <b>Safari</b>.</p>
+        <p>2. Chạm biểu tượng <b>Chia sẻ</b> (ô vuông có mũi tên hướng lên) ở thanh công cụ.</p>
+        <p>3. Chọn <b>Thêm vào MH chính</b> / <b>Add to Home Screen</b>, sau đó chạm <b>Thêm</b>.</p>
+        <small>Trên một số phiên bản iOS, vị trí nút Chia sẻ có thể khác.</small>
+      </div>
+    </section>
 
-<section class="section" id="s3">
-<h2 class="section-title">Phần cứng & giải mã CPU/Main</h2><p class="section-desc">Không chỉ nhìn tên cấu hình: cần xác minh linh kiện thực tế và tình trạng hoạt động.</p>
-<details class="group" open><summary>CPU: đọc đúng hậu tố</summary><div class="group-body">
-<div class="scroll"><table><thead><tr><th>Ký tự</th><th>Ý nghĩa nhanh</th><th>Lưu ý khi mua</th></tr></thead><tbody>
-<tr><td><b>Không hậu tố</b></td><td>Tên CPU desktop bản tiêu chuẩn.</td><td>Không mặc định có iGPU: Intel nhiều mẫu có, Ryzen 5 5600 không có; Ryzen 7000 desktop thường có iGPU cơ bản (trừ ngoại lệ).</td></tr>
-<tr><td><b>U</b></td><td>Laptop tiết kiệm điện, ưu tiên pin.</td><td>Hợp văn phòng, mỏng nhẹ.</td></tr>
-<tr><td><b>P</b></td><td>Một số thế hệ Intel laptop: hiệu năng cao hơn dòng U.</td><td>Không phải hậu tố phổ quát cho mọi đời.</td></tr>
-<tr><td><b>H / HX / HS</b></td><td>Laptop hiệu năng cao; HX thường công suất/khả năng mở rộng cao.</td><td>Gaming, đồ họa; kiểm tra nhiệt và nguồn kỹ.</td></tr>
-<tr><td><b>G / G1–G7</b></td><td>Ryzen G thường là APU có đồ họa tích hợp; Intel G1–G7 từng chỉ cấp đồ họa tích hợp theo thế hệ.</td><td>Không suy ra hiệu năng GPU chỉ từ chữ G.</td></tr>
-<tr><td><b>K / KF</b></td><td>Intel desktop mở khóa hệ số nhân, hỗ trợ ép xung.</td><td><b>F / KF: không có iGPU</b>, cần card rời để xuất hình.</td></tr>
-<tr><td><b>T / S</b></td><td>Một số CPU desktop biến thể công suất/định vị riêng; T thường tiết kiệm điện.</td><td>Kiểm tra đúng model và mức công suất của thế hệ.</td></tr>
-</tbody></table></div>
-<div class="note">Lưu ý: hậu tố thay đổi theo hãng và thế hệ. Đừng áp một quy tắc cho tất cả Intel/AMD; tra đúng mã CPU đầy đủ trước khi định giá.</div>
-<label class="check"><input type="checkbox" data-id="cpu1"><span><strong>Đối chiếu CPU bằng Task Manager / CPU-Z / BIOS</strong><small>Đúng model, số nhân/luồng, xung nhịp; không chỉ dựa vào tem dán.</small></span></label>
-<label class="check"><input type="checkbox" data-id="cpu2"><span><strong>Kiểm tra GPU tích hợp và card rời</strong><small>Device Manager, GPU-Z; chạy thử tải nhẹ và kiểm tra lỗi driver/artefact.</small></span></label>
-</div></details>
-<details class="group" open><summary>RAM: dung lượng, bus, khe và kênh</summary><div class="group-body">
-<svg class="diagram" viewBox="0 0 520 145" role="img" aria-label="Minh họa hai khe RAM trên bo mạch">
-<rect x="24" y="18" width="472" height="110" rx="9" fill="#17352f" stroke="#4e9b83" stroke-width="2"/>
-<g><rect x="92" y="42" width="145" height="27" rx="4" fill="#d0a94d"/><rect x="283" y="42" width="145" height="27" rx="4" fill="#627a95"/><g fill="#26384a"><rect x="104" y="47" width="19" height="17"/><rect x="132" y="47" width="19" height="17"/><rect x="160" y="47" width="19" height="17"/><rect x="188" y="47" width="19" height="17"/><rect x="295" y="47" width="19" height="17"/><rect x="323" y="47" width="19" height="17"/><rect x="351" y="47" width="19" height="17"/><rect x="379" y="47" width="19" height="17"/></g></g>
-<g fill="#e9f2fa" font-size="12" font-family="sans-serif"><text x="120" y="91">Khe A · đang dùng</text><text x="312" y="91">Khe B · trống / dùng</text></g><path d="M92 75v10h145V75M283 75v10h145V75" fill="none" stroke="#e6c56e" stroke-width="2"/>
-</svg>
-<label class="check"><input type="checkbox" data-id="ram1"><span><strong>Xác minh dung lượng RAM thực</strong><small>Task Manager → Performance → Memory; đối chiếu BIOS và hệ điều hành.</small></span></label>
-<label class="check"><input type="checkbox" data-id="ram2"><span><strong>Xác minh DDR4/DDR5, bus và hãng</strong><small>CPU-Z / HWiNFO / BIOS; lưu ý tốc độ hiển thị có thể là clock thực, DDR nhân đôi dữ liệu.</small></span></label>
-<label class="check"><input type="checkbox" data-id="ram3"><span><strong>Kiểm tra số khe đang dùng/còn trống</strong><small>Task Manager chỉ mang tính tham khảo; máy RAM hàn/on-board có thể báo khác.</small></span></label>
-<label class="check"><input type="checkbox" data-id="ram4"><span><strong>Kiểm tra Single / Dual Channel và lỗi RAM</strong><small>CPU-Z tab Memory hoặc HWiNFO; chạy Windows Memory Diagnostic/MemTest khi có thời gian.</small></span></label>
-</div></details>
-<details class="group" open><summary>SSD / HDD: sức khỏe và dấu hiệu bất thường</summary><div class="group-body">
-<svg class="diagram" viewBox="0 0 520 130" role="img" aria-label="Minh họa ổ SSD M.2 và ổ SATA">
-<rect x="30" y="24" width="205" height="76" rx="8" fill="#244b42" stroke="#62b89c" stroke-width="2"/><rect x="48" y="39" width="125" height="44" rx="4" fill="#142c27"/><rect x="185" y="42" width="30" height="36" fill="#d0b15d"/><text x="72" y="65" fill="#e7fff5" font-size="13">M.2 NVMe / SATA</text>
-<rect x="285" y="18" width="205" height="88" rx="8" fill="#36485d" stroke="#91a9c4" stroke-width="2"/><rect x="303" y="34" width="168" height="56" rx="5" fill="#172332"/><circle cx="387" cy="62" r="18" fill="none" stroke="#8ea6c0" stroke-width="2"/><circle cx="387" cy="62" r="5" fill="#8ea6c0"/><text x="342" y="101" fill="#e7eff8" font-size="11">HDD SATA</text>
-</svg>
-<label class="check"><input type="checkbox" data-id="disk1"><span><strong>Xác định chuẩn ổ: NVMe hay SATA</strong><small>HWiNFO / CrystalDiskInfo; M.2 là kiểu khe/kích thước, không đồng nghĩa chắc chắn NVMe.</small></span></label>
-<label class="check"><input type="checkbox" data-id="disk2"><span><strong>Kiểm tra Health, SMART và cảnh báo</strong><small>CrystalDiskInfo: xem Critical Warning, Reallocated/Pending/Uncorrectable, nhiệt độ; “Good” không đảm bảo tuyệt đối.</small></span></label>
-<label class="check"><input type="checkbox" data-id="disk3"><span><strong>Xem tổng giờ chạy, tổng dữ liệu ghi (Host Writes/TBW)</strong><small>Đối chiếu SMART với tuổi máy và lời người bán; TBW là chỉ số ghi, không phải tuổi thọ còn lại chính xác.</small></span></label>
-<label class="check"><input type="checkbox" data-id="disk4"><span><strong>Đối chiếu model, dung lượng và tốc độ</strong><small>CrystalDiskInfo + CrystalDiskMark; chạy benchmark ngắn, tránh test ghi dài trên ổ có dấu hiệu lỗi.</small></span></label>
-<label class="check"><input type="checkbox" data-id="disk5"><span><strong>Đánh giá nguy cơ ổ dựng/reset SMART</strong><small>Không có cách phổ thông nào xác nhận chắc chắn chỉ bằng một ảnh SMART; đối chiếu serial, firmware, giờ chạy, lượng ghi và kiểm tra hãng.</small></span></label>
-</div></details>
-<details class="group"><summary>Mainboard, BIOS & khả năng nâng cấp</summary><div class="group-body">
-<svg class="diagram" viewBox="0 0 520 175" role="img" aria-label="Minh họa các khu vực cần kiểm tra trên mainboard">
-<rect x="30" y="12" width="460" height="150" rx="10" fill="#18362f" stroke="#5eaa91" stroke-width="2"/>
-<rect x="65" y="37" width="85" height="70" rx="5" fill="#293d50" stroke="#a4b8ca"/><text x="82" y="76" fill="#fff" font-size="12">CPU</text>
-<rect x="183" y="32" width="30" height="92" rx="4" fill="#c49e4d"/><rect x="222" y="32" width="30" height="92" rx="4" fill="#c49e4d"/><text x="177" y="145" fill="#f4d88d" font-size="11">RAM</text>
-<rect x="300" y="37" width="130" height="28" rx="4" fill="#293d50" stroke="#9bb1c7"/><text x="335" y="56" fill="#fff" font-size="11">M.2 SSD</text>
-<g fill="#d4a65a"><rect x="75" y="122" width="13" height="21" rx="2"/><rect x="96" y="122" width="13" height="21" rx="2"/><rect x="117" y="122" width="13" height="21" rx="2"/></g>
-<g fill="#f4d88d" font-size="10"><text x="59" y="25">Socket</text><text x="298" y="25">Khe SSD</text><text x="65" y="155">Tụ / VRM</text><text x="365" y="100">BIOS chip</text></g><path d="M130 120L130 115M430 80L450 90" stroke="#f4d88d" stroke-width="1.5"/>
-</svg>
-<label class="check"><input type="checkbox" data-id="main1"><span><strong>Xem hãng, model main và phiên bản BIOS</strong><small>CMD: wmic baseboard…; hoặc msinfo32 / BIOS Setup. Laptop OEM có thể hiện mã bo mạch riêng.</small></span></label>
-<label class="check"><input type="checkbox" data-id="main2"><span><strong>Soi tụ, khu vực VRM và dấu sửa chữa</strong><small>Tìm tụ phồng/rò, oxy hóa, cháy sém, flux/nhựa thông, vết khò hàn, pad/ốc bị tác động.</small></span></label>
-<label class="check"><input type="checkbox" data-id="main3"><span><strong>Kiểm tra khe RAM, M.2/SATA và khả năng nâng cấp</strong><small>Tra service manual đúng model; xác minh khe trống thực tế, chuẩn hỗ trợ và giới hạn dung lượng.</small></span></label>
-<label class="check"><input type="checkbox" data-id="main4"><span><strong>Kiểm tra BIOS có khóa mật khẩu / cập nhật bất thường</strong><small>Vào BIOS xem thông tin; không tự ý flash BIOS máy cũ khi chưa rõ nguồn gốc và nguồn điện ổn định.</small></span></label>
-</div></details>
-<details class="group"><summary>Pin & bộ sạc (laptop)</summary><div class="group-body">
-<label class="check"><input type="checkbox" data-id="battery1"><span><strong>Chạy batteryreport, so Design Capacity và Full Charge Capacity</strong><small>Ước tính độ chai: 1 − Full Charge Capacity / Design Capacity; số liệu có thể sai nếu pin/firmware thay đổi.</small></span></label>
-<label class="check"><input type="checkbox" data-id="battery2"><span><strong>Kiểm tra số chu kỳ sạc (nếu máy hỗ trợ)</strong><small>Đối chiếu với tình trạng pin; nhiều máy Windows không cung cấp cycle count.</small></span></label>
-<label class="check"><input type="checkbox" data-id="battery3"><span><strong>Rút sạc thử, quan sát tụt pin và sập nguồn</strong><small>Không phồng pin, không nóng bất thường; kiểm tra nhận đúng công suất adapter.</small></span></label>
-</div></details>
-</section>
+    <section class="notice">
+      <span class="notice-symbol">!</span>
+      <p><b>Lưu ý quan trọng:</b> iCheck Pro là checklist hướng dẫn, không thể tự đọc phần cứng hay xác minh trạng thái máy từ xa. Hãy thử trực tiếp và yêu cầu người bán phối hợp; không thanh toán trước khi hoàn tất các bước quan trọng.</p>
+    </section>
 
-<section class="section" id="s4">
-<h2 class="section-title">Lệnh CMD check nhanh</h2><p class="section-desc">Mở Command Prompt hoặc Terminal. Một số lệnh WMIC đã bị loại bỏ trên Windows mới; nếu không chạy, dùng PowerShell/HWiNFO thay thế.</p>
-<div id="commands"></div>
-<div class="note">Mẹo: mở CMD bằng quyền Administrator khi lệnh yêu cầu. Các lệnh dưới đây chủ yếu đọc thông tin; lệnh batteryreport tạo file C:\battery.html.</div>
-</section>
+    <section class="section" id="model-section">
+      <div class="section-heading"><div><span class="eyebrow">01 · NGUỒN GỐC</span><h2>Tra cứu mã máy</h2></div></div>
+      <p class="muted">Vào <b>Cài đặt → Cài đặt chung → Giới thiệu → Số máy</b>. Chạm vào mã nếu cần chuyển giữa mã linh kiện và mã thương mại.</p>
+      <div class="lookup-card">
+        <label for="model-code">Nhập mã máy (ví dụ: MxxxxVN/A)</label>
+        <input id="model-code" type="text" maxlength="24" placeholder="Nhập Số máy..." autocomplete="off" autocapitalize="characters">
+        <div id="model-result" class="model-result" aria-live="polite">Nhập mã để xem giải thích.</div>
+      </div>
+      <div class="mini-grid">
+        <div><b>VN/A</b><span>Thị trường Việt Nam</span></div>
+        <div><b>LL/A</b><span>Thị trường Hoa Kỳ</span></div>
+        <div><b>ZP/A</b><span>Hong Kong / một số thị trường</span></div>
+        <div><b>J/A</b><span>Thị trường Nhật Bản</span></div>
+        <div><b>KH/A</b><span>Thị trường Hàn Quốc</span></div>
+      </div>
+      <p class="fineprint">Mã khu vực chỉ cho biết thị trường phân phối dự kiến, không chứng minh máy chưa sửa chữa hoặc còn nguyên bản. Quy ước mã có thể thay đổi theo sản phẩm/thời kỳ.</p>
+    </section>
 
-<section class="section" id="s5">
-<h2 class="section-title">Stress test & bảo mật</h2><p class="section-desc">Test có giám sát, không ép máy quá lâu tại cửa hàng. Kiểm tra quyền sở hữu và khả năng reset hợp pháp.</p>
-<details class="group" open><summary>Nhiệt độ, tải nặng & độ ổn định</summary><div class="group-body">
-<label class="check"><input type="checkbox" data-id="stress1"><span><strong>Quan sát nhiệt độ CPU/GPU khi nhàn rỗi và tải</strong><small>HWiNFO; nhiệt phụ thuộc CPU, môi trường và thiết kế máy. Chú ý thermal throttling, không chỉ nhìn một ngưỡng cố định.</small></span></label>
-<label class="check"><input type="checkbox" data-id="stress2"><span><strong>Chạy tải CPU/GPU ngắn, theo dõi quạt và xung</strong><small>OCCT/Cinebench/3DMark phù hợp; dừng nếu quá nóng, có mùi khét, tiếng lạ hoặc lỗi hình.</small></span></label>
-<label class="check"><input type="checkbox" data-id="stress3"><span><strong>Kiểm tra sập nguồn, treo, màn hình xanh và khởi động lại</strong><small>Quan sát Event Viewer / Reliability Monitor; test cả khi dùng pin và adapter nếu an toàn.</small></span></label>
-<label class="check"><input type="checkbox" data-id="stress4"><span><strong>Kiểm tra quạt, khe tản và dấu chất lỏng</strong><small>Quạt không cạ/rít; khe tản không bít kín; soi oxy hóa ở cổng và khu vực pin.</small></span></label>
-</div></details>
-<details class="group" open><summary>MDM, iCloud, BitLocker & khóa BIOS</summary><div class="group-body">
-<label class="check"><input type="checkbox" data-id="lock1"><span><strong>Kiểm tra Windows Autopilot / MDM / tài khoản cơ quan</strong><small>Yêu cầu người bán chứng minh đã gỡ khỏi tổ chức/tenant; reset thử chỉ khi được phép và có mạng.</small></span></label>
-<label class="check"><input type="checkbox" data-id="lock2"><span><strong>Kiểm tra BitLocker và khả năng có recovery key</strong><small>Chạy manage-bde -status; nếu ổ mã hóa, yêu cầu chủ sở hữu cung cấp khóa hợp lệ trước khi bàn giao/reset.</small></span></label>
-<label class="check"><input type="checkbox" data-id="lock3"><span><strong>Kiểm tra khóa BIOS / Supervisor / Admin password</strong><small>Vào BIOS xem có bị khóa thiết lập/boot; yêu cầu người bán xóa mật khẩu bằng phương thức chính hãng.</small></span></label>
-<label class="check"><input type="checkbox" data-id="lock4"><span><strong>Máy Apple: kiểm tra Activation Lock / Find My / MDM</strong><small>Chủ sở hữu đăng xuất Apple Account, tắt Find My và xóa máy đúng quy trình; kích hoạt lại trực tuyến trước khi trả tiền.</small></span></label>
-<label class="check"><input type="checkbox" data-id="lock5"><span><strong>Kiểm tra giấy tờ, serial và quyền sở hữu</strong><small>Không mua máy có dấu hiệu thất lạc, tranh chấp, serial bị sửa hoặc người bán không chứng minh được nguồn gốc.</small></span></label>
-</div></details>
-<div class="note danger-note"><b>Nguyên tắc an toàn:</b> Không tìm cách vượt MDM, Activation Lock, BitLocker hoặc mật khẩu BIOS. Yêu cầu chủ sở hữu hợp pháp gỡ khóa trước khi giao dịch.</div>
-</section>
+    <section class="section">
+      <div class="section-heading"><div><span class="eyebrow">02 · KIỂM TRA THỰC TẾ</span><h2>Checklist A–Z</h2></div><span class="count-pill" id="total-pill">0 mục</span></div>
+      <div id="checklist"></div>
+    </section>
 
-<section class="section" id="s6">
-<h2 class="section-title">Phím tắt nhanh theo hãng</h2>
-<p class="section-desc">Dùng khi kiểm tra máy tại cửa hàng: vào BIOS xem cấu hình/serial, mở Boot Menu để thử USB cứu hộ và chạy chẩn đoán phần cứng.</p>
-<div class="note"><b>Cách bấm:</b> Tắt máy hoàn toàn → nhấn nút nguồn → bấm liên tục phím tương ứng ngay khi logo hãng xuất hiện. Không đợi đến khi Windows chạy. Một số máy cần giữ <b>Fn</b> hoặc bật/tắt Fn Lock. Phím có thể khác theo model và đời máy; ưu tiên thông báo trên màn hình khởi động hoặc tài liệu đúng model.</div>
-<div class="scroll"><table>
-<thead><tr><th>Hãng / dòng máy</th><th>BIOS / UEFI</th><th>Boot Menu</th><th>Chẩn đoán / ghi chú</th></tr></thead>
-<tbody>
-<tr><td><b>Dell / Alienware</b></td><td><kbd>F2</kbd></td><td><kbd>F12</kbd></td><td>F12 → Diagnostics để chạy ePSA/SupportAssist Diagnostics; có model cần Fn+F2.</td></tr>
-<tr><td><b>HP</b></td><td><kbd>Esc</kbd> rồi <kbd>F10</kbd></td><td><kbd>Esc</kbd> rồi <kbd>F9</kbd></td><td>Esc mở Startup Menu; một số máy có F2 để vào Hardware Diagnostics.</td></tr>
-<tr><td><b>Lenovo ThinkPad</b></td><td><kbd>F1</kbd> (một số đời: Enter rồi F1)</td><td><kbd>F12</kbd></td><td>Thử Lenovo Diagnostics từ menu khởi động hoặc công cụ hỗ trợ theo model.</td></tr>
-<tr><td><b>Lenovo IdeaPad / Yoga</b></td><td><kbd>F2</kbd> hoặc <kbd>Fn+F2</kbd></td><td><kbd>F12</kbd> hoặc <kbd>Fn+F12</kbd></td><td>Nút <b>Novo</b> (lỗ nhỏ/nút cạnh thân máy) có thể mở Novo Menu gồm BIOS và Boot Menu.</td></tr>
-<tr><td><b>ASUS laptop</b></td><td><kbd>F2</kbd></td><td><kbd>Esc</kbd></td><td>Một số model cần giữ F2 khi nhấn nguồn; máy bàn ASUS thường Del/F2 và Boot Menu F8.</td></tr>
-<tr><td><b>Acer</b></td><td><kbd>F2</kbd></td><td><kbd>F12</kbd></td><td>F12 Boot Menu có thể phải bật trong BIOS → Main → F12 Boot Menu.</td></tr>
-<tr><td><b>MSI laptop</b></td><td><kbd>Del</kbd></td><td><kbd>F11</kbd></td><td>Nhấn liên tục ngay sau khi bật nguồn. Máy bàn MSI cũng thường Del/F11.</td></tr>
-<tr><td><b>HUAWEI MateBook</b></td><td><kbd>F2</kbd></td><td><kbd>F12</kbd></td><td>Một số máy 2-trong-1 dùng tổ hợp nút nguồn + tăng âm lượng để vào firmware.</td></tr>
-<tr><td><b>Samsung Galaxy Book</b></td><td><kbd>F2</kbd></td><td><kbd>F10</kbd></td><td>Tắt máy hoàn toàn rồi bật lại; một số model có thể khác.</td></tr>
-<tr><td><b>Toshiba / Dynabook</b></td><td><kbd>F2</kbd> (một số đời Esc/F1)</td><td><kbd>F12</kbd></td><td>Phụ thuộc đời máy; đọc gợi ý phím ở màn hình logo.</td></tr>
-<tr><td><b>Microsoft Surface</b></td><td>Giữ <kbd>Volume Up</kbd> rồi nhấn nguồn</td><td>Giữ <kbd>Volume Down</kbd> rồi nhấn nguồn (tùy dòng)</td><td>Vào UEFI bằng phím âm lượng, không dùng F2/F12 như laptop thông thường.</td></tr>
-</tbody></table></div>
+    <section class="result-card">
+      <span class="eyebrow">KẾT QUẢ TẠM THỜI</span>
+      <h2 id="result-title">Chưa đủ dữ liệu</h2>
+      <p id="result-text">Hoàn thành checklist để xem tổng quan các mục Đạt, Lỗi và chưa kiểm tra.</p>
+      <div class="result-stats">
+        <div><strong class="green" id="passed-count">0</strong><span>Đạt</span></div>
+        <div><strong class="red" id="failed-count">0</strong><span>Lỗi</span></div>
+        <div><strong id="pending-count">0</strong><span>Chưa kiểm tra</span></div>
+      </div>
+      <p class="fineprint">Đây không phải chứng nhận chất lượng. Một mục quan trọng bị lỗi hoặc chưa xác minh (iCloud/Activation Lock, MDM, IMEI, linh kiện) là lý do nên dừng giao dịch cho tới khi làm rõ.</p>
+    </section>
 
-<details class="group" open><summary>Máy bàn tự ráp: phím theo hãng mainboard</summary><div class="group-body">
-<div class="scroll"><table><thead><tr><th>Mainboard</th><th>BIOS / UEFI</th><th>Boot Menu</th></tr></thead><tbody>
-<tr><td>ASUS</td><td><kbd>Del</kbd> hoặc <kbd>F2</kbd></td><td><kbd>F8</kbd></td></tr>
-<tr><td>MSI</td><td><kbd>Del</kbd></td><td><kbd>F11</kbd></td></tr>
-<tr><td>GIGABYTE</td><td><kbd>Del</kbd></td><td><kbd>F12</kbd></td></tr>
-<tr><td>ASRock</td><td><kbd>F2</kbd> hoặc <kbd>Del</kbd></td><td><kbd>F11</kbd></td></tr>
-</tbody></table></div>
-</div></details>
+    <footer>iCheck Pro · Công cụ hỗ trợ kiểm tra iPhone cũ<br><span>Dữ liệu checklist lưu cục bộ trên trình duyệt.</span></footer>
+  </main>
 
-<details class="group"><summary>Phím nhanh trong Windows khi không vào được BIOS</summary><div class="group-body">
-<label class="check"><input type="checkbox" data-id="hotkey1"><span><strong>Shift + Restart</strong><small>Giữ Shift khi chọn Restart → Troubleshoot → Advanced options → UEFI Firmware Settings (nếu máy hỗ trợ UEFI).</small></span></label>
-<label class="check"><input type="checkbox" data-id="hotkey2"><span><strong>Win + R → msinfo32</strong><small>Mở System Information để xem System Model, BIOS Version/Date và BIOS Mode.</small></span></label>
-<label class="check"><input type="checkbox" data-id="hotkey3"><span><strong>Win + R → devmgmt.msc</strong><small>Mở Device Manager để kiểm tra driver, thiết bị lỗi và dấu chấm than vàng.</small></span></label>
-<label class="check"><input type="checkbox" data-id="hotkey4"><span><strong>Win + X → Device Manager / Disk Management</strong><small>Mở nhanh quản lý thiết bị hoặc quản lý phân vùng ổ đĩa.</small></span></label>
-<label class="check"><input type="checkbox" data-id="hotkey5"><span><strong>Ctrl + Shift + Esc</strong><small>Mở Task Manager → Performance để xem CPU, RAM, Disk, GPU và mức sử dụng.</small></span></label>
-</div></details>
+  <dialog id="detail-dialog">
+    <div class="dialog-top"><span class="eyebrow">HƯỚNG DẪN KIỂM TRA</span><button id="close-dialog" aria-label="Đóng">✕</button></div>
+    <h2 id="dialog-title"></h2>
+    <div id="dialog-body" class="dialog-body"></div>
+    <button id="dialog-done" class="primary full" type="button">Đã hiểu</button>
+  </dialog>
 
-<div class="note danger-note"><b>Đừng thay đổi tùy tiện trong BIOS:</b> Chỉ xem thông tin và kiểm tra khóa. Không đổi Secure Boot, TPM, SATA Mode, Boot Mode hoặc xóa TPM khi chưa hiểu rõ; thay đổi firmware có thể khiến Windows không khởi động hoặc yêu cầu BitLocker Recovery Key.</div>
-</section>
-</main>
-
-<section class="redflags">
-<h2>🚩 5 CỜ ĐỎ — NÊN TỪ CHỐI MUA</h2>
-<ol>
-<li><b>Khóa quản lý hoặc khóa kích hoạt còn tồn tại:</b> MDM/Autopilot, Activation Lock, BIOS password hoặc BitLocker không có recovery key hợp lệ.</li>
-<li><b>Mainboard có dấu hiệu hư hại nặng:</b> cháy, oxy hóa sâu, chất lỏng, sửa chữa/khò hàn bất thường nhưng người bán không minh bạch.</li>
-<li><b>Máy lỗi không ổn định:</b> tự sập nguồn, treo, màn hình sọc/artefact, lỗi RAM/SSD lặp lại sau kiểm tra.</li>
-<li><b>Thông tin máy bị gian dối:</b> serial không khớp, cấu hình/linh kiện khác quảng cáo, SMART hoặc dấu sửa chữa có biểu hiện bất thường không giải thích được.</li>
-<li><b>Không chứng minh được quyền sở hữu hoặc không cho kiểm tra:</b> thúc ép đặt cọc, né kiểm tra, từ chối giấy tờ/biên nhận và chính sách đổi trả.</li>
-</ol>
-</section>
-<p class="footer">Checklist lưu cục bộ trên trình duyệt này. Dữ liệu không tự đồng bộ sang thiết bị khác.</p>
-</div>
-<div class="toast" id="toast" role="status" aria-live="polite">Đã copy!</div>
-<script>
-(function(){
-"use strict";
-const STORAGE_KEY="oldpc_checklist_v1";
-const boxes=[...document.querySelectorAll('input[type="checkbox"][data-id]')];
-const percent=document.getElementById("percent"),progress=document.getElementById("progress"),count=document.getElementById("count");
-let state={};
-try{state=JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}")||{};}catch(e){state={};}
-boxes.forEach(box=>{box.checked=state[box.dataset.id]===true;box.addEventListener("change",()=>{state[box.dataset.id]=box.checked;save();updateProgress();});});
-function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}catch(e){showToast("Không lưu được bộ nhớ");}}
-function updateProgress(){const done=boxes.filter(b=>b.checked).length,total=boxes.length,pct=total?Math.round(done/total*100):0;percent.textContent=pct+"%";progress.style.width=pct+"%";count.textContent=done+" / "+total+" mục đã hoàn thành · Tự lưu trên thiết bị này";}
-updateProgress();
-const guide=document.getElementById("installGuide");
-document.getElementById("installGuideBtn").addEventListener("click",()=>{guide.hidden=!guide.hidden;});
-document.getElementById("closeGuide").addEventListener("click",()=>{guide.hidden=true;});
-document.getElementById("resetBtn").addEventListener("click",()=>{if(!confirm("Làm mới checklist để kiểm tra máy khác? Toàn bộ dấu tích hiện tại sẽ bị xóa."))return;state={};boxes.forEach(b=>b.checked=false);try{localStorage.removeItem(STORAGE_KEY);}catch(e){}updateProgress();showToast("Đã làm mới checklist");});
-document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t===btn));document.querySelectorAll(".section").forEach(s=>s.classList.toggle("active",s.id===btn.dataset.tab));window.scrollTo({top:0,behavior:"smooth"});}));
-let toastTimer;function showToast(message){const t=document.getElementById("toast");t.textContent=message;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),1500);}
-const commands=[
-["Tổng quan hệ thống","systeminfo","Thông tin Windows, phiên bản, thời gian khởi động, phần cứng cơ bản."],
-["Mainboard: hãng, model, BIOS/serial","wmic baseboard get product,manufacturer,version,serialnumber","WMIC có thể không còn sẵn trên Windows 11 mới; dùng msinfo32 hoặc PowerShell nếu không chạy."],
-["CPU: tên, nhân/luồng, xung tối đa","wmic cpu get name,numberofcores,numberoflogicalprocessors,maxclockspeed","Xác minh model CPU và số nhân/luồng do hệ thống nhận diện."],
-["RAM: từng thanh, dung lượng, bus, hãng","wmic memorychip get banklabel,capacity,speed,manufacturer,partnumber","Có thể thiếu thông tin với RAM hàn hoặc firmware không cung cấp SMBIOS đầy đủ."],
-["Ổ cứng: model, giao tiếp, dung lượng, status","wmic diskdrive get model,interfacetype,size,status","Status OK không thay thế kiểm tra SMART chi tiết bằng CrystalDiskInfo."],
-["Báo cáo pin laptop","powercfg /batteryreport /output \"C:\\battery.html\" & start C:\\battery.html","Tạo báo cáo pin tại C:\\battery.html và mở báo cáo."],
-["Trạng thái kích hoạt Windows","slmgr /xpr","Hiển thị trạng thái kích hoạt; không chứng minh giấy phép có thể chuyển nhượng."],
-["Chẩn đoán DirectX","dxdiag","Mở công cụ xem thông tin GPU, driver, âm thanh."],
-["Thông tin hệ thống nâng cao","msinfo32","Mở System Information: model máy, BIOS Mode, Secure Boot, tài nguyên."],
-["Phân vùng & trạng thái BitLocker","manage-bde -status","Hiển thị trạng thái mã hóa và bảo vệ BitLocker của các volume."]
-];
-const holder=document.getElementById("commands");
-commands.forEach((item,i)=>{const card=document.createElement("article");card.className="cmd";const head=document.createElement("div");head.className="cmd-head";const title=document.createElement("h3");title.textContent=(i+1)+". "+item[0];const button=document.createElement("button");button.className="copy";button.type="button";button.textContent="Copy";button.addEventListener("click",async()=>{const ok=await copyText(item[1]);if(ok){button.textContent="✓ Đã copy!";button.disabled=true;setTimeout(()=>{button.textContent="Copy";button.disabled=false;},1700);}});head.append(title,button);const desc=document.createElement("p");desc.textContent=item[2];const code=document.createElement("div");code.className="code";code.textContent=item[1];card.append(head,desc,code);holder.append(card);});
-async function copyText(text){try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);}else{const ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();const ok=document.execCommand("copy");ta.remove();if(!ok)throw new Error("copy failed");}showToast("Đã copy! Mở Win + R → gõ cmd → Enter → dán lệnh.");return true;}catch(e){showToast("Không copy được — nhấn giữ câu lệnh để sao chép");return false;}}
-})();
-</script>
-
-<script>
-(function(){
-  const splash = document.getElementById("brandSplash");
-  if (!splash) return;
-  window.setTimeout(() => {
-    splash.classList.add("is-leaving");
-    window.setTimeout(() => {
-      splash.style.display = "none";
-      splash.setAttribute("aria-hidden", "true");
-    }, 500);
-  }, 2000);
-})();
-</script>
-
+  <script src="./app.js" defer></script>
 </body>
 </html>
